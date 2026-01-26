@@ -1,13 +1,43 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Text, TextInput, Image, Pressable, Alert, StyleSheet} from 'react-native';
+import {useState} from 'react';
+import { Platform,} from 'react-native';
 
 import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Link } from 'expo-router';
+import { signUp, signIn } from '../../auth';
 
 export default function HomeScreen() {
+  const [User, setUser] = useState('');
+    const [password, setPassword] = useState('');
+
+    const handleSignUp = async () => {
+    try {
+      await signUp(User, password);
+      Alert.alert("Success", "User signed up!");
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        Alert.alert("Error", error.message);
+      } else {
+        Alert.alert("Error", "Something went wrong");
+      }
+    }
+  };
+
+   const handleSignIn = async () => {
+    try {
+      await signIn(User, password);
+      Alert.alert("Success", "User signed in!");
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        Alert.alert("Error", error.message);
+      } else {
+        Alert.alert("Error", "Something went wrong");
+      }
+    }
+  };
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
@@ -18,7 +48,7 @@ export default function HomeScreen() {
         />
       }>
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
+        <ThemedText type="title">Welcome to our Plant App!</ThemedText>
         <HelloWave />
       </ThemedView>
       <ThemedView style={styles.stepContainer}>
@@ -39,7 +69,7 @@ export default function HomeScreen() {
       <ThemedView style={styles.stepContainer}>
         <Link href="/modal">
           <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
+            <ThemedText type="subtitle">Step 2: Track your plants daily!</ThemedText>
           </Link.Trigger>
           <Link.Preview />
           <Link.Menu>
@@ -74,6 +104,28 @@ export default function HomeScreen() {
           <ThemedText type="defaultSemiBold">app-example</ThemedText>.
         </ThemedText>
       </ThemedView>
+      <TextInput
+        style={styles.input}
+        placeholder="Email"
+        value={User}
+        onChangeText={setUser}
+        autoCapitalize="none"
+        keyboardType="email-address"
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Password"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+      />
+      <Pressable style={styles.button} onPress={handleSignUp}>
+        <Text style={styles.buttonText}>Sign Up</Text>
+      </Pressable>
+
+      <Pressable style={styles.button} onPress={handleSignIn}>
+        <Text style={styles.buttonText}>Sign In</Text>
+      </Pressable>
     </ParallaxScrollView>
   );
 }
@@ -94,5 +146,23 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     position: 'absolute',
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    padding: 10,
+    margin: 8,
+    borderRadius: 8,
+  },
+   button: {
+    backgroundColor: '#4CAF50',
+    padding: 12,
+    margin: 10,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: 'white',
+    fontWeight: 'bold',
   },
 });
