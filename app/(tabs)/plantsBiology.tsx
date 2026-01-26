@@ -14,7 +14,7 @@ export default function PlantsScreen() {
         contentFit="cover"
       />
 
-      <ThemedText type="title" style={{ fontSize: 40, textAlign: 'center', marginTop: Platform.OS === 'web' ? 20 : 40 }}>PLANT BIOLOGY</ThemedText>
+      <ThemedText type="title" style={{ fontSize: 40, textAlign: 'center', marginTop: Platform.OS === 'web' ? 20 : 60 }}>PLANT BIOLOGY</ThemedText>
 
       <ThemedText type="subtitle" style = {{ fontSize: 30 }}>What is a Plant?</ThemedText>
 
